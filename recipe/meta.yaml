@@ -14,6 +14,11 @@ source:
 
 # ensure mpi is defined (needed for conda-smithy recipe-lint)
 {% set mpi = mpi or 'nompi' %}
+{% if mpi == 'nompi' %}
+{% set mpi_prefix = 'nompi' %}
+{% else %}
+{% set mpi_prefix = 'mpi_' + mpi %}
+{% endif %}
 
 build:
   skip: true  # [py<311 or win or (python_impl=='pypy')]
@@ -54,6 +59,7 @@ requirements:
     - cfitsio                # [build_platform != target_platform]
     - arb                    # [build_platform != target_platform]
     - hdf5                   # [build_platform != target_platform]
+    - hdf5 * {{ mpi_prefix }}_*  # [build_platform != target_platform]
     - zlib                   # [build_platform != target_platform]
   host:
     - {{ mpi }}  # [mpi != 'nompi']
@@ -69,7 +75,9 @@ requirements:
     - nlopt
     - cfitsio
     - arb
+    # bare hdf5 takes the version pin; the second line selects the MPI build
     - hdf5
+    - hdf5 * {{ mpi_prefix }}_*
     - python
     - pygobject
     - pygobject-stubs
