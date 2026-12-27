@@ -1,6 +1,6 @@
 {% set name = "numcosmo" %}
 {% set version = "0.30.0" %}
-{% set build = 0 %}
+{% set build = 1 %}
 {% set sha256 = "eb5c5ffc9fbf34ff71cefb2c7da9efb7612024b090c532c130301e4d1196025a" %}
 {% set nonmpi_build = build + 100 %}
 
@@ -50,10 +50,10 @@ requirements:
     - gmp                    # [build_platform != target_platform]
     - mpfr                   # [build_platform != target_platform]
     - fftw                   # [build_platform != target_platform]
+    - fftw * nompi_*         # [build_platform != target_platform]
     - nlopt                  # [build_platform != target_platform]
     - cfitsio                # [build_platform != target_platform]
     - arb                    # [build_platform != target_platform]
-    - hdf5                   # [build_platform != target_platform]
     - zlib                   # [build_platform != target_platform]
   host:
     - {{ mpi }}  # [mpi != 'nompi']
@@ -65,11 +65,12 @@ requirements:
     - gsl
     - gmp
     - mpfr
+    # bare fftw takes the version pin; NumCosmo links only the serial libfftw3
     - fftw
+    - fftw * nompi_*
     - nlopt
     - cfitsio
     - arb
-    - hdf5
     - python
     - pygobject
     - pygobject-stubs
