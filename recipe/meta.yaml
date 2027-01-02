@@ -1,7 +1,7 @@
 {% set name = "numcosmo" %}
-{% set version = "0.30.0" %}
-{% set build = 1 %}
-{% set sha256 = "eb5c5ffc9fbf34ff71cefb2c7da9efb7612024b090c532c130301e4d1196025a" %}
+{% set version = "0.31.0" %}
+{% set build = 0 %}
+{% set sha256 = "c176f4f65202617e08900a27913be96a82e750b31f3a2b317bdd754c4161745b" %}
 {% set nonmpi_build = build + 100 %}
 
 package:
